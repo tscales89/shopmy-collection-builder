@@ -625,7 +625,7 @@ export default function CircleSearch() {
   const V = VIEWS[view];
 
   return (
-    <div style={{ fontFamily: FONT, background: "#F7F6F3" }} className="w-full min-h-screen flex justify-center">
+    <div style={{ fontFamily: FONT }} className="app-shell w-full min-h-screen flex justify-center">
       <style>{`
         @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
         @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
@@ -652,10 +652,16 @@ export default function CircleSearch() {
         .snap>*{scroll-snap-align:center}
         .noscrollbar::-webkit-scrollbar{display:none}
         .noscrollbar{scrollbar-width:none}
+        .app-shell{ background:#F7F6F3; }
+        .app-frame{ width:100%; max-width:420px; min-height:100dvh; }
+        @media (min-width:560px){
+          .app-shell{ align-items:center; padding:40px 16px; background:radial-gradient(120% 120% at 50% 0%,#F0EEE9 0%,#DEDAD1 100%); }
+          .app-frame{ height:min(852px,92vh); min-height:0; border-radius:44px; box-shadow:0 30px 70px rgba(26,25,23,.30),0 0 0 1px rgba(26,25,23,.06); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+        }
         @media (prefers-reduced-motion:reduce){.rise,.up,.pop,.zoomin,.spin,.shim,.slideleft{animation:none!important}.tap{transition:none}}
       `}</style>
 
-      <div className="relative w-full flex flex-col" style={{ maxWidth: 420, minHeight: "100vh" }}>
+      <div className="app-frame relative flex flex-col noscrollbar">
 
         {/* ============ ENTRY ============ */}
         {stage === "entry" && (
@@ -729,7 +735,7 @@ export default function CircleSearch() {
               <div ref={chatEnd} />
             </div>
 
-            <div className="fixed bottom-0 w-full px-5 pb-6 pt-6" style={{ maxWidth: 420, background: "linear-gradient(to top,#F7F6F3 68%,rgba(247,246,243,0))" }}>
+            <div className="sticky bottom-0 w-full px-5 pb-6 pt-6" style={{ background: "linear-gradient(to top,#F7F6F3 68%,rgba(247,246,243,0))" }}>
               <Composer {...{ prompt, setPrompt, submit, taRef, grow, activeLabels, attach, setAttach, phIdx, onFilter: () => setFilterOpen(true), onAdd: () => { setAddMode("root"); setAddOpen(true); }, delay: "0ms" }} />
             </div>
           </div>
@@ -817,7 +823,7 @@ export default function CircleSearch() {
             </div>
 
             {/* bottom bar: refresh above · composer left · edit right */}
-            <div className="fixed bottom-0 w-full px-5 pb-7 pt-10 pointer-events-none" style={{ maxWidth: 420, background: "linear-gradient(to top,#F7F6F3 56%,rgba(247,246,243,0))" }}>
+            <div className="sticky bottom-0 w-full px-5 pb-7 pt-10 pointer-events-none" style={{ background: "linear-gradient(to top,#F7F6F3 56%,rgba(247,246,243,0))" }}>
               <div className="flex flex-col items-end gap-2.5">
                 <button onClick={refresh} aria-label="Refresh items" className="tap fr pointer-events-auto flex items-center justify-center"
                   style={{ width: 46, height: 46, borderRadius: 999, background: "#FFF", border: "1px solid #E4E0D9", boxShadow: "0 3px 14px rgba(26,25,23,.10)" }}>
@@ -1059,7 +1065,7 @@ export default function CircleSearch() {
 
         {/* ============ HISTORY ============ */}
         {historyOpen && (
-          <div className="fixed inset-0 z-50 flex" onClick={() => setHistoryOpen(false)}>
+          <div className="absolute inset-0 z-50 flex" onClick={() => setHistoryOpen(false)}>
             <div className="slideleft flex flex-col" onClick={(e) => e.stopPropagation()} style={{ width: "78%", maxWidth: 320, height: "100%", background: "#F0EEE9", boxShadow: "12px 0 40px rgba(26,25,23,.16)" }}>
               <div className="flex items-end justify-between px-5 pt-16 pb-4">
                 <div style={{ fontSize: 26, fontWeight: 600, letterSpacing: "-0.028em", color: "#1A1917" }}>Recents</div>
@@ -1200,7 +1206,7 @@ function Pdp({ item, mode, hidden, onClose, onAdd, onHide, onDelete }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center items-center px-5" onClick={onClose} style={{ background: "rgba(26,25,23,.34)", backdropFilter: "blur(3px)" }}>
+    <div className="absolute inset-0 z-50 flex justify-center items-center px-5" onClick={onClose} style={{ background: "rgba(26,25,23,.34)", backdropFilter: "blur(3px)" }}>
       <div className="zoomin w-full" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 340, background: "#F7F6F3", borderRadius: 26, overflow: "hidden", boxShadow: "0 24px 60px rgba(26,25,23,.28)" }}>
         <div style={{ position: "relative" }}>
           <div ref={scroller} onScroll={onScroll} className="snap flex" style={{ overflowX: "auto", width: "100%" }}>
@@ -1417,7 +1423,7 @@ function Spinner({ size = 16 }) {
 
 function Sheet({ children, onClose }) {
   return (
-    <div className="fixed inset-0 z-50 flex justify-center items-end" onClick={onClose} style={{ background: "rgba(26,25,23,.28)" }}>
+    <div className="absolute inset-0 z-50 flex justify-center items-end" onClick={onClose} style={{ background: "rgba(26,25,23,.28)" }}>
       <div className="up w-full" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 420, background: "#F7F6F3", borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: "22px 20px 30px" }}>
         <div style={{ width: 38, height: 4, borderRadius: 999, background: "#DDD8CF", margin: "0 auto 18px" }} />
         {children}
